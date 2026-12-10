@@ -1,5 +1,11 @@
 # Versões
 
+## 1.1.0 (10/12/2026)
+
+- Registro local de erros: quando uma ferramenta falha, fica anotado no seu computador só o nome dela, o tipo do erro, a data, a versão e o sistema. O feedback leva esse resumo, para o autor saber o que consertar (dá para tirar com `incluir_erros: false`). Nunca guarda texto do caso. Desligar: variável `METODO_JURIDICO_SEM_DIARIO=1`.
+- Crédito do autor uma vez por conversa.
+- Teste automático a cada mudança, em Mac, Windows e Linux, com o pacote instalado numa pasta com espaço no nome.
+
 ## 1.0.0 (10/12/2026)
 
 Primeira versão pública. Reúne numa extensão só as três partes que antes eram extensões separadas:

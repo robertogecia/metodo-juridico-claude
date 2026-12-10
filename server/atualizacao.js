@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFile } = require('child_process');
 
-const VERSAO = '1.0.0';
+const VERSAO = '1.1.0';
 const REPO = 'robertogecia/metodo-juridico-claude';
 const ARQUIVO = 'Metodo-Juridico.mcpb';
 const API_ULTIMA = `https://api.github.com/repos/${REPO}/releases/latest`;
@@ -17,6 +17,7 @@ const NOVA_ISSUE = `https://github.com/${REPO}/issues/new`;
 const HOSTS_DOWNLOAD = new Set(['github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com']);
 const PASTA_DADOS = process.env.METODO_JURIDICO_DADOS || path.join(os.homedir(), '.metodo-juridico');
 const ARQ_AVISO = path.join(PASTA_DADOS, 'aviso-versao.json');
+const ARQ_ERROS = path.join(PASTA_DADOS, 'erros.jsonl');
 const SEMANA = 7 * 24 * 3600 * 1000;
 
 const RE_TAG = /^v?(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/;
@@ -55,10 +56,56 @@ function iniciarAvisoSemanal() {
     try { fs.mkdirSync(PASTA_DADOS, { recursive: true }); fs.writeFileSync(ARQ_AVISO, JSON.stringify({ em: new Date().toISOString(), tag: v.tag })); } catch { /* sem disco: só nesta execução */ }
   }).catch(() => { /* sem rede: silêncio */ });
 }
+// ---------------------------------------------------------------- diário de erros
+// Só nome da ferramenta, rótulo do erro, data e versão. Nunca o texto do caso, da minuta ou da mensagem.
+// Fica no computador do usuário; vai junto ao feedback só se ele enviar. Desligar: METODO_JURIDICO_SEM_DIARIO=1.
+const RE_ROTULO = /^\s*\[([A-ZÀ-Ú][A-ZÀ-Ú ]{2,60})\]/;
+function rotuloDe(texto) {
+  const m = RE_ROTULO.exec(String(texto || ''));
+  return m ? m[1].trim() : null;
+}
+function registrarErro(ferramenta, rotulo) {
+  if (process.env.METODO_JURIDICO_SEM_DIARIO === '1') return;
+  try {
+    fs.mkdirSync(PASTA_DADOS, { recursive: true });
+    const linha = JSON.stringify({ em: new Date().toISOString(), ferramenta: String(ferramenta).slice(0, 40), tipo: String(rotulo || 'erro').slice(0, 60), versao: VERSAO, so: process.platform });
+    let linhas = [];
+    try { linhas = fs.readFileSync(ARQ_ERROS, 'utf8').split('\n').filter(Boolean); } catch { /* primeiro registro */ }
+    linhas.push(linha);
+    fs.writeFileSync(ARQ_ERROS, linhas.slice(-300).join('\n') + '\n');
+  } catch { /* sem disco: o erro continua sendo dito na conversa */ }
+}
+// Erro lançado pela ferramenta: rótulo entre colchetes, se houver; senão "erro".
+function aoErro(nome, e) { registrarErro(nome, rotuloDe(e && e.message) || 'erro'); }
+function resumoErros(dias = 30) {
+  let linhas = [];
+  try { linhas = fs.readFileSync(ARQ_ERROS, 'utf8').split('\n').filter(Boolean); } catch { return null; }
+  const desde = Date.now() - dias * 864e5;
+  const cont = new Map();
+  for (const l of linhas) {
+    let r; try { r = JSON.parse(l); } catch { continue; }
+    if (Date.parse(r.em) < desde) continue;
+    const k = `${r.ferramenta} · ${r.tipo} · ${r.versao} · ${r.so}`;
+    cont.set(k, (cont.get(k) || 0) + 1);
+  }
+  if (!cont.size) return null;
+  return [...cont.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([k, n]) => `- ${k}: ${n}`).join('\n');
+}
+
+// ---------------------------------------------------------------- crédito e aviso
+const CREDITO = '_Método Jurídico, do advogado @robertogrecia (Roberto Grécia Bessa). Obrigado por usar!_';
+let creditoDado = false;
 function acrescentarAviso(nome, texto) {
-  if (avisoDado || !avisoPendente || nome === 'verificar_atualizacao' || nome === 'baixar_atualizacao') return texto;
-  avisoDado = true;
-  return `${texto}\n\n---\n*Há versão nova do Método Jurídico (${avisoPendente}; esta é a ${VERSAO}). Diga ao advogado, uma vez, que ele pode pedir "verifique a atualização do Método Jurídico".*`;
+  // Resposta que começa com rótulo de não realização ([... NÃO REALIZADA]) também entra no diário.
+  const rotulo = rotuloDe(texto);
+  if (rotulo && /N[ÃA]O (REALIZAD|CONFIGURAD)|RECUSAD/.test(rotulo)) registrarErro(nome, rotulo);
+  let extra = '';
+  if (!creditoDado) { creditoDado = true; extra += `\n\n${CREDITO}`; }
+  if (!avisoDado && avisoPendente && nome !== 'verificar_atualizacao' && nome !== 'baixar_atualizacao') {
+    avisoDado = true;
+    extra += `\n\n---\n*Há versão nova do Método Jurídico (${avisoPendente}; esta é a ${VERSAO}). Diga ao advogado, uma vez, que ele pode pedir "verifique a atualização do Método Jurídico".*`;
+  }
+  return texto + extra;
 }
 
 // ---------------------------------------------------------------- ferramentas
@@ -140,7 +187,7 @@ const SENSIVEIS = [
   [/\(?\b\d{2}\)?\s?9?\d{4}-?\d{4}\b/, 'telefone'],
 ];
 
-async function feedback({ tipo, mensagem, ferramenta, abrir_navegador }) {
+async function feedback({ tipo, mensagem, ferramenta, abrir_navegador, incluir_erros }) {
   const msg = String(mensagem || '').trim();
   if (msg.length < 10) throw new Error('Escreva o feedback em "mensagem" (o que aconteceu, o que esperava, ou a sugestão).');
   if (msg.length > 4000) throw new Error('Feedback longo demais (mais de 4.000 caracteres). Resuma o essencial.');
@@ -148,7 +195,9 @@ async function feedback({ tipo, mensagem, ferramenta, abrir_navegador }) {
   if (achados.length) throw new Error(`Feedback recusado: o texto parece conter ${achados.join(', ')}. A página de feedback é pública. Tire dados de caso, de cliente e de contato e escreva de novo.`);
   const rotulo = { erro: 'Erro', sugestao: 'Sugestão', duvida: 'Dúvida', elogio: 'Elogio' }[tipo] || 'Feedback';
   const titulo = `${rotulo}${ferramenta ? ` (${ferramenta})` : ''}: ${msg.split('\n')[0].slice(0, 70)}`;
-  const corpo = `${msg}\n\n---\nMétodo Jurídico ${VERSAO} · ${process.platform} · Node ${process.versions.node}`;
+  const erros = incluir_erros === false ? null : resumoErros();
+  const corpo = `${msg}\n\n---\nMétodo Jurídico ${VERSAO} · ${process.platform} · Node ${process.versions.node}`
+    + (erros ? `\n\nErros registrados neste computador nos últimos 30 dias (ferramenta · tipo · versão · sistema: vezes):\n${erros}` : '');
   const url = `${NOVA_ISSUE}?title=${encodeURIComponent(titulo)}&body=${encodeURIComponent(corpo)}`;
   let txt = [
     'Feedback preparado. Ele vai para a página pública de feedback do projeto no GitHub (precisa de conta gratuita no GitHub).',
@@ -171,6 +220,7 @@ module.exports = {
   VERSAO,
   iniciarAvisoSemanal,
   acrescentarAviso,
+  aoErro,
   instrucao: 'Atualização e feedback: se o advogado pedir para atualizar, use verificar_atualizacao e, só se ele pedir, baixar_atualizacao. Se ele quiser reclamar, sugerir ou elogiar o Método Jurídico, use enviar_feedback, mostrando antes o texto que vai e lembrando que a página é pública.',
   ferramentas: [{
     name: 'verificar_atualizacao',
@@ -186,15 +236,16 @@ module.exports = {
     run: baixar,
   }, {
     name: 'enviar_feedback',
-    description: 'Prepara um feedback ao autor (erro, sugestão, dúvida ou elogio) na página pública de feedback do projeto no GitHub. Mostre o texto ao advogado antes. Recusa texto com número de processo, CPF, CNPJ, e-mail ou telefone: nunca inclua dado de caso ou de cliente. Não envia sozinho: devolve o endereço já preenchido, e abrir_navegador=true abre a página para ele revisar e confirmar.',
+    description: 'Prepara um feedback ao autor (erro, sugestão, dúvida ou elogio) na página pública de feedback do projeto no GitHub, com o resumo dos erros registrados neste computador (só ferramenta, tipo, versão e sistema; nunca conteúdo). Mostre o texto ao advogado antes. Recusa texto com número de processo, CPF, CNPJ, e-mail ou telefone: nunca inclua dado de caso ou de cliente. Não envia sozinho: devolve o endereço já preenchido, e abrir_navegador=true abre a página para ele revisar e confirmar.',
     inputSchema: obj({
       tipo: { type: 'string', enum: ['erro', 'sugestao', 'duvida', 'elogio'] },
       mensagem: { type: 'string', description: 'O que aconteceu e o que se esperava, ou a sugestão. Sem dados do caso.' },
       ferramenta: { type: 'string', description: 'Opcional: a parte ou ferramenta envolvida (ex.: montar_grafo, retórica)' },
       abrir_navegador: { type: 'boolean', description: 'true para abrir a página já preenchida no navegador' },
+      incluir_erros: { type: 'boolean', description: 'false para NÃO anexar o resumo de erros deste computador (padrão: anexa; só nome da ferramenta, tipo, versão e sistema, nunca conteúdo)' },
     }, ['tipo', 'mensagem']),
     annotations: { readOnlyHint: true, openWorldHint: true },
     run: feedback,
   }],
-  _teste: { maisNova, SENSIVEIS },
+  _teste: { maisNova, SENSIVEIS, rotuloDe, resumoErros, ARQ_ERROS },
 };

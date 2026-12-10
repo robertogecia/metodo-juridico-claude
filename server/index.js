@@ -21,4 +21,5 @@ servir({
   ferramentas: partes.flatMap(p => p.ferramentas),
   prompts: partes.flatMap(p => p.prompts || []),
   posResposta: atualizacao.acrescentarAviso,
+  aoErro: atualizacao.aoErro,
 });

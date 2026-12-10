@@ -30,7 +30,7 @@ function lerMetodo(skill, arquivo, preambulo) {
 }
 
 // posResposta(nome, texto) pode acrescentar um aviso (ex.: versão nova) ao texto devolvido.
-function servir({ nome, versao, instrucoes, ferramentas, prompts = [], posResposta = (n, t) => t }) {
+function servir({ nome, versao, instrucoes, ferramentas, prompts = [], posResposta = (n, t) => t, aoErro = () => {} }) {
   const enviar = m => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...m }) + '\n');
   const rl = readline.createInterface({ input: process.stdin });
   rl.on('line', async linha => {
@@ -50,7 +50,7 @@ function servir({ nome, versao, instrucoes, ferramentas, prompts = [], posRespos
         const f = ferramentas.find(x => x.name === p.name);
         if (!f) return erro(-32602, `Ferramenta desconhecida: ${p.name}`);
         try { return ok({ content: [{ type: 'text', text: posResposta(f.name, await f.run(p.arguments || {})) }] }); }
-        catch (e) { return ok({ isError: true, content: [{ type: 'text', text: e.message }] }); }
+        catch (e) { aoErro(f.name, e); return ok({ isError: true, content: [{ type: 'text', text: e.message }] }); }
       }
       case 'prompts/list': return ok({ prompts: prompts.map(({ name, description }) => ({ name, description })) });
       case 'prompts/get': {

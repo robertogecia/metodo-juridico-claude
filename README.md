@@ -37,7 +37,7 @@ Peça ao Claude: **"verifique a atualização do Método Jurídico"**. Ele mostr
 
 ## Mandar feedback
 
-Peça ao Claude: **"quero mandar um feedback sobre o Método Jurídico"**, e diga o que aconteceu ou o que sugere. Ele prepara o texto e abre a [página de feedback](https://github.com/robertogecia/metodo-juridico-claude/issues) para você revisar e enviar (precisa de conta gratuita no GitHub).
+Peça ao Claude: **"quero mandar um feedback sobre o Método Jurídico"**, e diga o que aconteceu ou o que sugere. Ele prepara o texto (com o resumo dos erros registrados no seu computador, se houver) e abre a [página de feedback](https://github.com/robertogecia/metodo-juridico-claude/issues) para você revisar e enviar (precisa de conta gratuita no GitHub).
 
 A página é **pública**. O Claude recusa texto com número de processo, CPF, CNPJ, e-mail ou telefone. Nunca descreva o caso do cliente.
 
@@ -47,6 +47,7 @@ A página é **pública**. O Claude recusa texto com número de processo, CPF, C
 - **Jurisprudência:** a extensão não pesquisa tribunal sozinha. Ela usa as ferramentas de pesquisa que você tiver conectadas no Claude e marca como pendente o que não pôde pesquisar. Nunca cita de memória.
 - **Seus documentos** ficam na conversa: a extensão não abre arquivos do computador. O acervo grava só na pasta que você escolheu. O grafo guarda a última rodada de cada caso em `.metodo-juridico`, na sua pasta de usuário (só códigos, cores e o começo de cada frase).
 - **Internet:** a extensão só fala com o GitHub, para ver se há versão nova. Nada do caso vai junto.
+- **Registro de erros:** quando uma ferramenta falha, a extensão anota no seu computador (pasta `.metodo-juridico`) só o nome da ferramenta, o tipo do erro, a data e a versão. Esse resumo vai junto ao feedback, se você enviar, para o autor saber o que consertar. Nunca guarda texto do caso.
 - **Windows:** o código foi preparado para Windows, mas até esta versão só foi testado no Mac. Se algo falhar, mande feedback.
 
 ## Licença

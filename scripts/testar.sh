@@ -1,8 +1,10 @@
 #!/bin/sh
-# Roda todos os testes. Sem rede.
+# Roda todos os testes. Sem rede. Use PY=python no Windows, se não houver python3.
 set -e
 cd "$(dirname "$0")/.."
+PY="${PY:-python3}"
 node test/teste-grafo.js
-python3 test/acervo-lint/rodar.py
-python3 -B skill/retorica-juridica/scripts/lint_peca.py --selftest
-python3 test/teste-servidor.py
+"$PY" test/acervo-lint/rodar.py
+"$PY" -B skill/retorica-juridica/scripts/lint_peca.py --selftest
+"$PY" test/teste-servidor.py
+"$PY" test/teste-pacote.py

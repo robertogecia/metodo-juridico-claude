@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "metodo-juridico",
   "display_name": "Método Jurídico",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "icon.png",
   "description": "Criado pelo advogado @robertogrecia. Mapa do caso antes de escrever, redação persuasiva da fundamentação e acervo das suas teses.",
   "long_description": "Três métodos de trabalho para o advogado, numa extensão só. **Mapa do Caso**: antes de redigir, o Claude liga cada pedido a tese, fato e prova, aponta as lacunas (alegação sem prova, pedido descoberto, contra-tese sem resposta, preclusão) e desenha o grafo do caso em verde, amarelo e vermelho. **Retórica Jurídica**: com a tese decidida, estrutura e redige a fundamentação para ser lida (ordem dos argumentos, narrativa, refutação de falácias, formato, clareza) e confere a minuta por regra fixa. **Segundo Cérebro** (opcional): guarda numa pasta sua as teses, os precedentes verificados e o resultado de cada caso. Não cita jurisprudência de memória: usa as ferramentas de pesquisa que você tiver conectadas e marca como pendente o que não pôde pesquisar. Toda saída é rascunho para revisão do advogado. Peça \"verifique a atualização do Método Jurídico\" para saber de versão nova e \"quero mandar um feedback\" para falar com o autor.",
@@ -81,7 +81,7 @@
     },
     {
       "name": "enviar_feedback",
-      "description": "Prepara um feedback ao autor (erro, sugestão, dúvida, elogio) sem dados do caso; você revisa e envia."
+      "description": "Prepara um feedback ao autor (erro, sugestão, dúvida, elogio) sem dados do caso, com o resumo de erros deste computador; você revisa e envia."
     }
   ],
   "prompts": [
