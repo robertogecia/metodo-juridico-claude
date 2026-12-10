@@ -1,0 +1,131 @@
+{
+  "manifest_version": "0.2",
+  "name": "metodo-juridico",
+  "display_name": "Método Jurídico",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "description": "Criado pelo advogado @robertogrecia. Mapa do caso antes de escrever, redação persuasiva da fundamentação e acervo das suas teses.",
+  "long_description": "Três métodos de trabalho para o advogado, numa extensão só. **Mapa do Caso**: antes de redigir, o Claude liga cada pedido a tese, fato e prova, aponta as lacunas (alegação sem prova, pedido descoberto, contra-tese sem resposta, preclusão) e desenha o grafo do caso em verde, amarelo e vermelho. **Retórica Jurídica**: com a tese decidida, estrutura e redige a fundamentação para ser lida (ordem dos argumentos, narrativa, refutação de falácias, formato, clareza) e confere a minuta por regra fixa. **Segundo Cérebro** (opcional): guarda numa pasta sua as teses, os precedentes verificados e o resultado de cada caso. Não cita jurisprudência de memória: usa as ferramentas de pesquisa que você tiver conectadas e marca como pendente o que não pôde pesquisar. Toda saída é rascunho para revisão do advogado. Peça \"verifique a atualização do Método Jurídico\" para saber de versão nova e \"quero mandar um feedback\" para falar com o autor.",
+  "author": {
+    "name": "Roberto Grécia Bessa (@robertogrecia)",
+    "url": "https://github.com/robertogecia"
+  },
+  "homepage": "https://github.com/robertogecia/metodo-juridico-claude",
+  "support": "https://github.com/robertogecia/metodo-juridico-claude/issues",
+  "license": "SEE LICENSE IN LICENSE",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "PASTA_ACERVO": "${user_config.pasta_acervo}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "ler_metodo_mapa",
+      "description": "Método do mapa do caso e seus guias (pesquisa, leitura, conferência, checklists do CPC)."
+    },
+    {
+      "name": "montar_grafo",
+      "description": "Confere se cada pedido desce até uma prova, aponta as lacunas e desenha o grafo do caso."
+    },
+    {
+      "name": "ler_metodo_retorica",
+      "description": "Método de redação persuasiva da fundamentação e seus guias."
+    },
+    {
+      "name": "conferir_redacao",
+      "description": "Confere a minuta por regra fixa: caixa alta, texto oculto, frase longa, quantificador vago (exige Python 3)."
+    },
+    {
+      "name": "ler_metodo_acervo",
+      "description": "Regras do acervo: o que consultar antes de pesquisar e como guardar tese, precedente e caso."
+    },
+    {
+      "name": "listar_acervo",
+      "description": "Índice e lista de notas do acervo."
+    },
+    {
+      "name": "ler_nota",
+      "description": "Abre uma nota do acervo."
+    },
+    {
+      "name": "buscar_no_acervo",
+      "description": "Notas que contêm todas as palavras pedidas."
+    },
+    {
+      "name": "salvar_nota",
+      "description": "Grava uma nota, só com o seu OK; guarda a versão anterior."
+    },
+    {
+      "name": "criar_esqueleto_acervo",
+      "description": "Cria índice e pastas numa pasta vazia, sem sobrescrever nada."
+    },
+    {
+      "name": "conferir_acervo",
+      "description": "Aponta verificações vencidas, referências quebradas e notas fora do índice (exige Python 3)."
+    },
+    {
+      "name": "verificar_atualizacao",
+      "description": "Diz se há versão nova e o que mudou."
+    },
+    {
+      "name": "baixar_atualizacao",
+      "description": "Baixa a versão nova do GitHub oficial e confere a soma SHA-256; você confirma a instalação."
+    },
+    {
+      "name": "enviar_feedback",
+      "description": "Prepara um feedback ao autor (erro, sugestão, dúvida, elogio) sem dados do caso; você revisa e envia."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "mapa_de_caso",
+      "description": "Montar o mapa do caso antes de redigir",
+      "text": "Monte o mapa do meu caso com o Método Jurídico."
+    },
+    {
+      "name": "retorica_juridica",
+      "description": "Redigir a fundamentação com o método de retórica",
+      "text": "Redija a fundamentação com o método de retórica do Método Jurídico."
+    },
+    {
+      "name": "segundo_cerebro",
+      "description": "Consultar ou alimentar o acervo de teses",
+      "text": "Mostre o que há no meu acervo de teses."
+    }
+  ],
+  "keywords": [
+    "advocacia",
+    "direito",
+    "peça processual",
+    "petição",
+    "jurisprudência",
+    "retórica"
+  ],
+  "user_config": {
+    "pasta_acervo": {
+      "type": "directory",
+      "title": "Pasta do acervo (opcional)",
+      "description": "Só se quiser guardar teses e precedentes: uma pasta vazia, só para isso (não a pasta de um caso). Pode deixar em branco.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
