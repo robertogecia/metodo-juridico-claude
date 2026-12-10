@@ -28,7 +28,7 @@ chamadas = [
 msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}}},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, {"jsonrpc": "2.0", "id": 3, "method": "prompts/list"}]
 msgs += [{"jsonrpc": "2.0", "id": 10 + i, "method": "tools/call", "params": {"name": n, "arguments": a}} for i, (n, a, _) in enumerate(chamadas)]
-p = subprocess.run(["node", str(R / "server" / "index.js")], input="\n".join(map(json.dumps, msgs)) + "\n", capture_output=True, text=True, env=env, timeout=60)
+p = subprocess.run(["node", str(R / "server" / "index.js")], input="\n".join(map(json.dumps, msgs)) + "\n", capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
 resp = {json.loads(l)["id"]: json.loads(l) for l in p.stdout.splitlines()}
 falhas = 0
 def confere(cond, rotulo):
