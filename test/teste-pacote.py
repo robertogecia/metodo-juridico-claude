@@ -15,7 +15,7 @@ destino.mkdir(parents=True)
 with zipfile.ZipFile(arq) as z:
     nomes = z.namelist()
     assert not any(n.startswith(("test/", "dist/", ".github/")) for n in nomes), "pacote leva arquivo que não devia"
-    for obrig in ["manifest.json", "LICENSE", "icon.png", "server/index.js", "skill/mapa-de-caso/SKILL.md"]:
+    for obrig in ["manifest.json", "LICENSE", "icon.png", "server/index.js", "skill/mapa-de-caso/SKILL.md", "skill/print-documento/scripts/print_documento.py"]:
         assert obrig in nomes, f"falta {obrig} no pacote"
     z.extractall(destino)
 print("pacote ok:", len(nomes), "arquivos, desempacotado em", destino)

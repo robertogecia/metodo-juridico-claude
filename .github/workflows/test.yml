@@ -20,6 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: bibliotecas do print
+        run: python -m pip install pypdfium2 pillow
+      - name: tesseract (no Ubuntu; nos outros o teste do print confere só a mensagem do que falta)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-por
       - name: testes (código e pacote desempacotado em pasta com espaço)
         shell: bash
         env:

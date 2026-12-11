@@ -5,9 +5,10 @@ const { servir } = require('./comum');
 const mapa = require('./mapa');
 const retorica = require('./retorica');
 const acervo = require('./acervo');
+const print = require('./print');
 const atualizacao = require('./atualizacao');
 
-const partes = [mapa, retorica, acervo, atualizacao];
+const partes = [mapa, retorica, print, acervo, atualizacao];
 
 atualizacao.iniciarAvisoSemanal();
 
@@ -15,7 +16,7 @@ servir({
   nome: 'metodo-juridico',
   versao: atualizacao.VERSAO,
   instrucoes: [
-    'Método Jurídico, do advogado @robertogrecia. Três partes, na ordem do trabalho: o MAPA decide o quê (tese, pedido, prova); a RETÓRICA decide como redigir; o ACERVO guarda o que foi usado. Toda saída é rascunho para revisão do advogado, e decisão sobre tese, pedido e protocolo é sempre dele.',
+    'Método Jurídico, do advogado @robertogrecia. Três partes, na ordem do trabalho, mais o print de documento (opcional): o MAPA decide o quê (tese, pedido, prova); a RETÓRICA decide como redigir; o ACERVO guarda o que foi usado. Toda saída é rascunho para revisão do advogado, e decisão sobre tese, pedido e protocolo é sempre dele.',
     ...partes.map(p => p.instrucao),
   ].join('\n\n'),
   ferramentas: partes.flatMap(p => p.ferramentas),

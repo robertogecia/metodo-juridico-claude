@@ -1,5 +1,9 @@
 # Versões
 
+## 1.2.0 (11/12/2026)
+
+- Novo, opcional: `print_documento` recorta um trecho de PDF para a peça, confere se a letra fica legível e se os números batem por OCR, e entrega a transcrição visível junto. Exige Python 3 (pypdfium2, pillow) e Tesseract com português.
+
 ## 1.1.0 (10/12/2026)
 
 - Registro local de erros: quando uma ferramenta falha, fica anotado no seu computador só o nome dela, o tipo do erro, a data, a versão e o sistema. O feedback leva esse resumo, para o autor saber o que consertar (dá para tirar com `incluir_erros: false`). Nunca guarda texto do caso. Desligar: variável `METODO_JURIDICO_SEM_DIARIO=1`.

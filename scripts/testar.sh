@@ -6,5 +6,6 @@ PY="${PY:-python3}"
 node test/teste-grafo.js
 "$PY" test/acervo-lint/rodar.py
 "$PY" -B skill/retorica-juridica/scripts/lint_peca.py --selftest
+"$PY" test/teste-print.py
 "$PY" test/teste-servidor.py
 "$PY" test/teste-pacote.py
