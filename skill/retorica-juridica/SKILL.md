@@ -74,7 +74,7 @@ peso que cada seção já indica internamente (estrutura por Seção 1,
 extensão por faixa de página na Seção 9 etc.). Da Seção 13, a especificidade
 factual (técnica 2) vale também na peça simples: é o ponto mais barato.
 
-## O framework prático, em treze cortes
+## O framework prático, em quatorze cortes
 
 ### 1. Estrutura clássica da peça (Aristóteles/Cícero)
 
@@ -607,6 +607,20 @@ Evidência, ressalvas (nenhum estudo brasileiro; surveys de juízes são
 preferência declarada) e fontes:
 [references/atrito-calibrado.md](references/atrito-calibrado.md). A
 conferência mecânica avisa de quantificador vago sem número.
+
+### 14. Peça lida por IA: resumo, triagem e perda de dado
+
+Juiz e assessor já usam IA para resumir o processo, e o resumo tende a perder o que fica no meio, o número que aparece uma vez, o sujeito de trecho lido solto e a diferença entre o que o precedente decidiu e o que é obiter. A Seção 9 cobre a posição; esta cobre o dado e a jurisprudência. Em toda peça de mérito ou recurso:
+
+- abra com a **questão e a resposta**, e ponha na síntese os 2 a 4 dados que decidem (valor, data, id.);
+- leve o **dado decisivo a três lugares**: síntese, onde é provado (com id.) e pedido;
+- escreva **seção que se entende solta**: sem "o referido", "supra" ou "tal fato"; um rótulo só por parte e por documento;
+- **título com a conclusão e o dado**;
+- **precedente**: a razão de decidir dita em uma frase sua, antes da transcrição literal do trecho decisivo; natureza declarada (vinculante, ementa, voto vencido, obiter); ponte com o caso; contrário com distinção em frase própria;
+- **pedidos numerados e autossuficientes**, iguais na síntese e no fecho;
+- texto **neutro e verificável** e nunca dirigido à máquina (o lint trava).
+
+Teste de resumo cego, opcional em peça decisiva, e a pesquisa por trás (com a lacuna: não há estudo sobre a IA dos tribunais brasileiros): [references/leitura-por-ia.md](references/leitura-por-ia.md). O lint avisa de valor em R$ que aparece só no meio de peça longa.
 
 ## O estilo do escritório do advogado prevalece
 

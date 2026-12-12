@@ -458,6 +458,29 @@ def _check_oculto_docx(caminho, rel):
 
 # --------------------------------------------------------------------- API
 
+def _check_valor_so_no_meio(texto_plano, rel):
+    """Aviso: valor em R$ que aparece só no miolo de peça longa (nenhuma
+    ocorrência nos primeiros nem nos últimos 15% do texto). Resumo por IA e
+    leitura apressada ancoram em início e fim; o valor que decide o caso
+    precisa estar na síntese e no pedido. Só peça com 2.500+ palavras."""
+    n = len(texto_plano)
+    if len(texto_plano.split()) < 2500 or n == 0:
+        return
+    pos = {}
+    for m in re.finditer(r"R\$\s?\d[\d.]*(?:,\d{2})?", texto_plano):
+        chave = re.sub(r"\s", "", m.group(0))
+        pos.setdefault(chave, []).append(m.start() / n)
+    so_meio = [v for v, ps in pos.items() if all(0.15 <= x <= 0.85 for x in ps)]
+    if so_meio:
+        rel.avisos.append(
+            "%d valor(es) em R$ aparece(m) só no meio da peça, sem ocorrência "
+            "na abertura nem no fecho (%s) — se algum decide o caso, leve-o à "
+            "síntese inicial e ao pedido; leitura por IA e leitura apressada "
+            "perdem o que fica só no meio."
+            % (len(so_meio), ", ".join(sorted(so_meio)[:5]))
+        )
+
+
 def lint_texto(texto):
     """Roda todos os checks que dependem só de texto plano/markdown."""
     rel = Relatorio()
@@ -469,6 +492,7 @@ def lint_texto(texto):
     _check_frases_longas(texto, rel)
     _check_paragrafos_longos(texto, rel)
     _check_vagueza_factual(texto, rel)
+    _check_valor_so_no_meio(texto, rel)
     return rel
 
 
@@ -643,6 +667,16 @@ def _selftest():
         os.remove(p)
     casos += 1
 
+    # valor em R$ só no miolo de peça longa: aviso; na abertura ou em peça curta: sem aviso
+    corpo = "Texto de enchimento sobre o caso. " * 700
+    longo = "Abertura.\n\n" + corpo + "O saldo era de R$ 48.350,00 na data.\n\n" + corpo + "Fecho."
+    rel = lint_texto(longo)
+    assert any("só no meio" in a for a in rel.avisos), "valor só no meio não avisado"
+    rel = lint_texto("O saldo é de R$ 48.350,00.\n\n" + corpo + "O saldo era de R$ 48.350,00 na data.\n\n" + corpo)
+    assert not any("só no meio" in a for a in rel.avisos), "aviso indevido com valor na abertura"
+    rel = lint_texto("Abertura.\n\nO saldo era de R$ 48.350,00.\n\nFecho.")
+    assert not any("só no meio" in a for a in rel.avisos), "aviso indevido em peça curta"
+    casos += 3
     print("lint_peca: selftest OK (%d casos)" % casos)
 
 

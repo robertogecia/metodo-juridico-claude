@@ -24,6 +24,7 @@ def conferir(texto, recurso_excepcional=False):
     L._check_frases_longas(texto, rel)
     L._check_paragrafos_longos(texto, rel)
     L._check_vagueza_factual(texto, rel)
+    L._check_valor_so_no_meio(texto, rel)
     n = len(L._RE_TRAVESSAO.findall(texto))
     if n:
         rel.avisos.append(

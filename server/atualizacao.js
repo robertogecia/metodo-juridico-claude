@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFile } = require('child_process');
 
-const VERSAO = '1.2.0';
+const VERSAO = '1.2.1';
 const REPO = 'robertogecia/metodo-juridico-claude';
 const ARQUIVO = 'Metodo-Juridico.mcpb';
 const API_ULTIMA = `https://api.github.com/repos/${REPO}/releases/latest`;

@@ -1,5 +1,9 @@
 # Versões
 
+## 1.2.1 (11/12/2026)
+
+- Retórica: nova seção "Peça lida por IA" (resumo e triagem por IA, perda de dado, precedente sem margem para distorção), com guia de pesquisa e teste de resumo cego. `conferir_redacao` avisa de valor em R$ que aparece só no meio de peça longa.
+
 ## 1.2.0 (11/12/2026)
 
 - Novo, opcional: `print_documento` recorta um trecho de PDF para a peça, confere se a letra fica legível e se os números batem por OCR, e entrega a transcrição visível junto. Exige Python 3 (pypdfium2, pillow) e Tesseract com português.
