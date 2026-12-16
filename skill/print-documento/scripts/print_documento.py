@@ -44,7 +44,7 @@ try:
     import PIL  # noqa: F401
 except ImportError:
     falhar(3, "Faltam as bibliotecas do print. No Terminal (ou Prompt de Comando) rode: "
-              "python3 -m pip install pypdfium2 pillow   (no Windows: python -m pip install pypdfium2 pillow)")
+              f'"{sys.executable}" -m pip install pypdfium2 pillow')
 
 
 def achar_tesseract():
@@ -201,6 +201,19 @@ def corpo_do_texto(sel, origem):
     return alts[int(len(alts) * 0.9)] / 0.95, "estimado pela altura das palavras (OCR)"
 
 
+def ordem_de_leitura(ws):
+    """Agrupa em linhas pela altura do meio da palavra e ordena cada linha da esquerda para a direita.
+    Ordenar pelo topo embaralha: maiúscula e letra com haste começam mais alto que o resto da linha."""
+    linhas = []
+    for p in sorted(ws, key=lambda p: (p[1] + p[3]) / 2):
+        meio = (p[1] + p[3]) / 2
+        if linhas and meio - linhas[-1][0] <= 0.5 * max(p[3] - p[1], linhas[-1][1]):
+            linhas[-1][2].append(p)
+        else:
+            linhas.append([meio, p[3] - p[1], [p]])
+    return [p for _, _, ln in linhas for p in sorted(ln, key=lambda p: p[0])]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", required=True)
@@ -252,7 +265,7 @@ def main():
     # ordem de leitura, não só as buscadas: é o que o juiz vê no print
     sel = [p for p in palavras if Rect(*p[:4]).area() > 0
            and (Rect(*p[:4]) & rect).area() >= 0.5 * Rect(*p[:4]).area()]
-    sel.sort(key=lambda p: (round(p[1] / 3), p[0]))
+    sel = ordem_de_leitura(sel)
     texto_extraido = " ".join(p[4] for p in sel) if sel else ""
     corpo_origem, como = corpo_do_texto(sel, origem) if sel else (None, None)
 

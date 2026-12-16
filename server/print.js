@@ -7,19 +7,26 @@ const SCRIPT = path.join(pastaSkill('print-documento'), 'scripts', 'print_docume
 
 const AJUDA_PYTHON = '[PRINT NÃO REALIZADO] Python 3 não encontrado neste computador. Instale em python.org (no Windows, marque "Add python.exe to PATH") e feche e abra o Claude.';
 
-function rodar(args) {
+// Um computador pode ter vários Pythons e só um com as bibliotecas (saída 3 = faltam bibliotecas).
+// No Mac, o Claude nem sempre enxerga /usr/local/bin e o Homebrew, por isso os caminhos completos no fim.
+const PYTHONS = ['python3', 'python', 'py',
+  ...(process.platform === 'darwin' ? ['/usr/local/bin/python3', '/opt/homebrew/bin/python3', '/Library/Frameworks/Python.framework/Versions/Current/bin/python3'] : [])];
+
+function rodar(args, pythons = PYTHONS) {
+  let semBibliotecas = null; // primeira mensagem de "faltam bibliotecas": vale se nenhum outro Python servir
   const tentar = cmds => new Promise((ok, falha) => {
     const [cmd, ...resto] = cmds;
-    if (!cmd) return falha(new Error(AJUDA_PYTHON));
+    if (!cmd) return falha(new Error(semBibliotecas || AJUDA_PYTHON));
     execFile(cmd, ['-B', SCRIPT, ...args], { timeout: 240000, maxBuffer: 5e6, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }, (e, out, err) => {
-      const atalhoVazio = e && !String(out).trim() && /was not found|n[aã]o foi encontrad|Microsoft Store/i.test(String(err));
-      if (e && (e.code === 'ENOENT' || e.code === 'EACCES' || e.code === 9009 || atalhoVazio)) return tentar(resto).then(ok, falha);
       const saida = String(out).trim();
+      const atalhoVazio = e && !saida && /was not found|n[aã]o foi encontrad|Microsoft Store/i.test(String(err));
+      if (e && (e.code === 'ENOENT' || e.code === 'EACCES' || e.code === 9009 || atalhoVazio)) return tentar(resto).then(ok, falha);
+      if (e && e.code === 3) { semBibliotecas = semBibliotecas || saida; return tentar(resto).then(ok, falha); }
       if (saida && (!e || e.code === 2)) return ok(saida); // 2 = gerou, mas com trava: o texto diz qual
       falha(new Error(saida || `[PRINT NÃO REALIZADO] ${(String(err) || (e && e.message) || 'sem saída').slice(0, 2000)}`));
     });
   });
-  return tentar(['python3', 'python', 'py']);
+  return tentar(pythons);
 }
 
 function fazer(a) {
@@ -37,6 +44,7 @@ function fazer(a) {
 }
 
 module.exports = {
+  rodar,
   instrucao: 'Quando o advogado pedir um print (recorte) de documento para a peça, ou quando um documento for decisivo para o caso, ofereça print_documento: um ou dois por peça, nunca mais. Leia o documento inteiro antes (o anexo pode expor fato indesejado). O print nunca vai sozinho: cole na peça a imagem e, logo abaixo, a transcrição visível; nunca texto escondido. Se a resposta trouxer [TRAVA], não use o print. Transcrição tirada automaticamente é para o advogado conferir palavra por palavra.',
   ferramentas: [{
     name: 'print_documento',

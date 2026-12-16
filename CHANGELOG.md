@@ -1,5 +1,10 @@
 # Versões
 
+## 1.2.2 (16/12/2026)
+
+- Correção do `print_documento`: em computador com mais de um Python, se o primeiro não tiver as bibliotecas, tenta os outros (no Mac, inclusive os de `/usr/local/bin` e do Homebrew) antes de desistir. O aviso mostra o comando de instalação com o caminho do Python certo.
+- Correção do `print_documento`: a transcrição tirada por OCR podia sair com as palavras fora de ordem.
+
 ## 1.2.1 (11/12/2026)
 
 - Retórica: nova seção "Peça lida por IA" (resumo e triagem por IA, perda de dado, precedente sem margem para distorção), com guia de pesquisa e teste de resumo cego. `conferir_redacao` avisa de valor em R$ que aparece só no meio de peça longa.

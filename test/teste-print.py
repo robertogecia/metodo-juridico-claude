@@ -43,3 +43,5 @@ if r.returncode == 3:
 confere(r.returncode == 0 and list((tmp / "prints").glob("*.png")) and "48.350,00" in r.stdout, "print gerado ao lado do PDF", r)
 r = rodar("--transcricao", FRASE.replace("48.350", "43.350"))
 confere(r.returncode == 2 and "[TRAVA]" in r.stdout, "número trocado trava", r)
+r = rodar()
+confere(r.returncode == 0 and "O devedor pagara a quantia de R$ 48.350,00 ate o dia 15/03/2025" in r.stdout, "transcrição da OCR sai na ordem de leitura", r)
