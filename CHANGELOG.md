@@ -1,5 +1,9 @@
 # Versões
 
+## 1.2.3 (17/12/2026)
+
+- Mapa do caso: o guia de leitura ganhou "Orçamento de contexto" (quanto custam os autos na janela da conversa, ler em lotes e registrar no mapa ao fim de cada lote, extrair e buscar em vez de reler, como retomar depois de compactar).
+
 ## 1.2.2 (16/12/2026)
 
 - Correção do `print_documento`: em computador com mais de um Python, se o primeiro não tiver as bibliotecas, tenta os outros (no Mac, inclusive os de `/usr/local/bin` e do Homebrew) antes de desistir. O aviso mostra o comando de instalação com o caminho do Python certo.
