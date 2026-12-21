@@ -32,6 +32,12 @@ Uma frente por tese estruturante; teses acessórias podem ir juntas.
 - **Dispositivo legal**: confirme o texto vigente na fonte oficial antes de citar. Artigo lembrado de cabeça tem o número certo e o conteúdo errado.
 - **Doutrina**: autor, obra, edição e página. Autor real com tese trocada é o erro mais difícil de flagrar.
 
+## Rodada adversa
+
+Depois da pesquisa favorável, faça uma rodada por tese central buscando o contrário, com os termos que o adversário usaria (o vocabulário da outra parte, não o seu). Registre o que foi buscado, onde e com quais termos. Sem resultado, o registro é "não achado nestas fontes", nunca "não existe". O que aparecer entra no mapa como `CT` ou como `PR` contrário, com a ficha.
+
+Regra de parada: a rodada que não traz nó novo encerra a pesquisa daquela tese. O que abrir tese nova vai ao advogado, que decide se entra.
+
 ## Regra dura
 
 Só entra o que foi **recuperado nesta pesquisa**, com identificação completa e trecho literal. **Nunca cite julgado, súmula, tema, relator ou doutrina de memória.** Não encontrou? "Não localizado" é resposta completa.

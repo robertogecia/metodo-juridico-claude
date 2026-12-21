@@ -290,4 +290,4 @@ function cmpId(a, b) {
 }
 const cmpN = (x, y) => cmpId(x.id, y.id);
 
-module.exports = { montarGrafo, compararRodadas, ARESTAS, TIPOS };
+module.exports = { montarGrafo, compararRodadas, ARESTAS, TIPOS, normId, norm, resumo };

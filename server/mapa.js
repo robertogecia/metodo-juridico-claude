@@ -6,31 +6,11 @@ const ler = a => lerMetodo('mapa-de-caso', a, '');
 // Última rodada de cada caso, para mostrar o que mudou. Fica num arquivo local do usuário
 // (só ID, status e os primeiros 70 caracteres de cada enunciado; no máximo 40 casos).
 // Se o disco falhar, vale a memória desta execução: o grafo nunca deixa de sair por causa disso.
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const PASTA_DADOS = process.env.METODO_JURIDICO_DADOS || path.join(os.homedir(), '.metodo-juridico');
-const ARQ_RODADAS = path.join(PASTA_DADOS, 'rodadas.json');
-let rodadas = null;
-function carregar() {
-  if (rodadas) return rodadas;
-  try { rodadas = new Map(Object.entries(JSON.parse(fs.readFileSync(ARQ_RODADAS, 'utf8')))); } catch { rodadas = new Map(); }
-  return rodadas;
-}
-function gravar() {
-  try {
-    const ultimos = [...rodadas.entries()].sort((a, b) => String(a[1].em).localeCompare(String(b[1].em))).slice(-40);
-    rodadas = new Map(ultimos);
-    fs.mkdirSync(PASTA_DADOS, { recursive: true });
-    const tmp = ARQ_RODADAS + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify(Object.fromEntries(rodadas)));
-    fs.renameSync(tmp, ARQ_RODADAS);
-    return true;
-  } catch { return false; }
-}
+const { armazem } = require('./dados');
+const { carregar, gravar, arquivo: ARQ_RODADAS } = armazem('rodadas.json');
 const enxuto = estado => Object.fromEntries(Object.entries(estado).map(([id, e]) => [id, { ...e, texto: e.texto.slice(0, 70) }]));
 
-const no = {
+const esquemaNo = {
   type: 'object',
   properties: {
     id: { type: 'string', description: 'PD1, T1, F1, A1, PV1, PR1, CT1 (o prefixo define o tipo)' },
@@ -49,7 +29,20 @@ const no = {
   required: ['id', 'texto'],
 };
 
+const esquemaArestas = {
+  type: 'array',
+  items: {
+    type: 'object',
+    properties: {
+      de: { type: 'string' }, para: { type: 'string' },
+      tipo: { type: 'string', enum: ['prova', 'prova_fragil', 'sustenta', 'fundamenta', 'reforca', 'ataca', 'responde', 'contradiz'], description: 'prova/prova_fragil: PV→F · sustenta: F ou A→T · fundamenta: T→PD · reforca: PR→T · ataca: CT→T · responde: T→CT · contradiz: F–F' },
+    },
+    required: ['de', 'para', 'tipo'],
+  },
+};
+
 module.exports = {
+  esquemaNo, esquemaArestas,
   instrucao: 'Antes de redigir peça contenciosa (inicial, contestação, réplica, recurso, parecer), analisar autos, montar cronologia ou avaliar viabilidade de ação, chame ler_metodo_mapa e siga o método. Depois do inventário e das ligações (Etapas 2 e 3), passe os nós e arestas a montar_grafo para conferir as lacunas e obter o diagrama. Nunca cite jurisprudência de memória.',
   ferramentas: [{
     name: 'ler_metodo_mapa',
@@ -66,18 +59,8 @@ module.exports = {
         titulo: { type: 'string', description: 'Identificação curta do caso. Use sempre o mesmo título: a ferramenta compara com a rodada anterior desse título e mostra o que mudou' },
         nova_rodada: { type: 'boolean', description: 'false para não comparar com a rodada anterior' },
         apagar_historico: { type: 'boolean', description: 'true apaga a rodada guardada deste título (com nos vazio, só apaga)' },
-        nos: { type: 'array', items: no },
-        arestas: {
-          type: 'array',
-          items: {
-            type: 'object',
-            properties: {
-              de: { type: 'string' }, para: { type: 'string' },
-              tipo: { type: 'string', enum: ['prova', 'prova_fragil', 'sustenta', 'fundamenta', 'reforca', 'ataca', 'responde', 'contradiz'], description: 'prova/prova_fragil: PV→F · sustenta: F ou A→T · fundamenta: T→PD · reforca: PR→T · ataca: CT→T · responde: T→CT · contradiz: F–F' },
-            },
-            required: ['de', 'para', 'tipo'],
-          },
-        },
+        nos: { type: 'array', items: esquemaNo },
+        arestas: esquemaArestas,
       },
       required: ['nos', 'arestas'],
       additionalProperties: false,

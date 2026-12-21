@@ -3,12 +3,13 @@
 // Copyright (c) 2026 Roberto Grécia Bessa. Todos os direitos reservados. Ver LICENSE.
 const { servir } = require('./comum');
 const mapa = require('./mapa');
+const conferencia = require('./conferencia');
 const retorica = require('./retorica');
 const acervo = require('./acervo');
 const print = require('./print');
 const atualizacao = require('./atualizacao');
 
-const partes = [mapa, retorica, print, acervo, atualizacao];
+const partes = [mapa, conferencia, retorica, print, acervo, atualizacao];
 
 atualizacao.iniciarAvisoSemanal();
 

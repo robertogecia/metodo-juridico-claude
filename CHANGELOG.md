@@ -1,5 +1,11 @@
 # Versões
 
+## 1.3.0 (21/12/2026)
+
+- Novo: `conferir_minuta` cruza a minuta com o grafo do caso por regra fixa e dá o veredito pelo código ("NÃO LIBERADA: N 🔴" ou "SEM BLOQUEIO MECÂNICO"). Acha pedido em lacuna, pedido sem amarração, assunção ou fato sem prova afirmado como fato, número de processo com dígito verificador errado e marcador de pendência (🔴), e ainda proposta usada, precedente que distingue, nó e parágrafo sem amarração, dado só na peça e aspas fora das fontes (🟡). Com `titulo`, compara as rodadas (resolvidos, persistentes, novos) e depois de três rodadas seguidas com 🔴 manda parar e levar ao advogado. Guarda só número da rodada, contagem de rodadas seguidas com 🔴, data e hash dos achados em `conferencias.json`, nunca trecho da peça nem o título. Não exige Python.
+- Novo prompt `conferencia_adversarial`, para conferir a minuta em conversa nova.
+- Guia de conferência: teste às cegas do julgado, leitura como o gabinete, texto oculto na própria minuta e "Ciclo de revisão" (para depois de três rodadas seguidas com 🔴, última em contexto limpo). Guia de pesquisa: "Rodada adversa" com regra de parada.
+
 ## 1.2.3 (17/12/2026)
 
 - Mapa do caso: o guia de leitura ganhou "Orçamento de contexto" (quanto custam os autos na janela da conversa, ler em lotes e registrar no mapa ao fim de cada lote, extrair e buscar em vez de reler, como retomar depois de compactar).
