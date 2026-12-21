@@ -1,0 +1,33 @@
+'use strict';
+const assert = require('assert');
+const { coerencia } = require('../server/coerencia');
+const c = t => coerencia(t).map(x => x[0] + ' ' + x[2]);
+const acha = (t, re) => assert(c(t).some(x => re.test(x)), 'deveria avisar: ' + t + '\n' + c(t).join('\n'));
+const limpo = t => assert.deepStrictEqual(c(t), [], 'falso alarme: ' + t);
+
+acha('A jurisprudência é pacífica nesse sentido.', /^Y8/);
+acha('É entendimento consolidado do STJ que o dano é presumido.', /^Y8/);
+limpo('É entendimento consolidado na Súmula 297 do STJ.');
+limpo('A matéria foi pacificada pelo Tema 1061. O entendimento é pacífico.');
+limpo('O autor exerce posse mansa e pacífica do imóvel desde 2010.');
+limpo('> A jurisprudência é pacífica nesse sentido.');
+limpo('A sentença disse que "a jurisprudência é pacífica", sem indicar julgado.');
+
+acha('Autos 0000123-69.2024.8.22.0001 e depois 0000132-69.2024.8.22.0001.', /quase igual/);
+limpo('Autos 0000123-69.2024.8.22.0001 e agravo 0000999-11.2024.8.22.0000.');
+acha('CPF 123.456.789-09 e adiante 123.456.798-09.', /CPF ou CNPJ/);
+acha('Dá-se à causa o valor de R$ 10.000,00.\n\nO valor da causa de R$ 12.000,00 está correto.', /valor da causa/);
+limpo('Dá-se à causa o valor de R$ 10.000,00.\n\nO valor da causa é de R$ 10.000.');
+acha('Foi admitido em 01/02/2020. A admissão ocorreu em 1/3/2020.', /data de admissão/);
+limpo('Foi admitido em 01/02/2020 e dispensado em 03/04/2022.');
+acha('A ré Maria Souza Ferreira assinou. Depois, Maria Sousa Ferreira recebeu.', /Nome escrito/);
+acha('João André Lima pediu. Joao André Lima recebeu.', /Nome escrito/);
+limpo('Maria Souza Ferreira e Mario Souza Ferreira são irmãos.');
+limpo('A Primeira Câmara Cível e a Segunda Câmara Cível julgaram.');
+acha('## DOS PEDIDOS\n\na) a condenação da ré ao pagamento de danos morais;\nb) a condenação da ré ao pagamento de danos morais;', /Pedido repetido/);
+limpo('## DOS PEDIDOS\n\na) a condenação da ré ao pagamento de danos morais ao autor;\nb) a condenação da ré ao pagamento de danos materiais ao autor;');
+limpo('## DOS PEDIDOS\n\na) a condenação ao pagamento da parcela de R$ 100,00 ao autor;\nb) a condenação ao pagamento da parcela de R$ 200,00 ao autor;');
+limpo('Não há entendimento pacífico sobre o tema no Tribunal.');
+limpo('A questão está longe de consolidada no STJ.');
+acha('Não há dúvida de que a jurisprudência é pacífica.', /^Y8/);
+console.log('teste-coerencia: OK');

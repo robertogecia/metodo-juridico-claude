@@ -3,6 +3,7 @@
 // não sabe julgar (se o documento prova o fato, se o precedente sustenta a tese) fica dito no resultado.
 const { montarGrafo, normId, norm, resumo } = require('./grafo');
 const { armazem } = require('./dados');
+const { coerencia } = require('./coerencia');
 const { esquemaNo, esquemaArestas } = require('./mapa');
 
 const LIMITE = 400000; // caracteres da minuta
@@ -231,6 +232,10 @@ function conferirMinuta(entrada, anterior) {
     }
   }
 
+  // 🟡 — certeza sem precedente vinculante e incoerência dentro da própria peça
+  const vistoC = new Set();
+  for (const [c, chave, msg] of coerencia(texto)) if (!vistoC.has(c + chave)) { vistoC.add(c + chave); acha(c, chave, msg); }
+
   // Rodadas
   const sev = a => (a.c[0] === 'R' ? 'R' : 'Y');
   const vermelhos = achados.filter(a => sev(a) === 'R');
@@ -299,7 +304,7 @@ module.exports = {
   instrucao: 'Com a minuta pronta, passe-a a conferir_minuta com o grafo e a amarração honesta de cada trecho aos nós; o veredito é do código, e a leitura adversarial segue em references/conferencia.md.',
   ferramentas: [{
     name: 'conferir_minuta',
-    description: 'Cruza a minuta com o grafo do caso por regra fixa e devolve um veredito calculado pelo código: "NÃO LIBERADA: N 🔴" ou "SEM BLOQUEIO MECÂNICO (não é aprovação)". Recebe a minuta inteira, os nós e arestas do grafo (os mesmos de montar_grafo), a amarração (lista de {trecho, nos}: cada trecho é cópia literal de passagem da minuta com ao menos 4 palavras, e nos são os nós que ela usa; seja honesto, não amarre para fechar cobertura) e, opcionalmente, as fontes (documentos, fichas, mapa) contra as quais conferir dados e aspas. 🔴: pedido em lacuna usado, pedido sem amarração, assunção ou fato sem prova afirmado como fato, número de processo com dígito verificador errado, marcador de pendência no texto. 🟡: proposta usada, precedente que distingue ou sem cruzamento, nó sem amarração, parágrafo sem amarração, dado só na peça, aspas que não estão nas fontes. Com `titulo`, mostra a rodada, o que foi resolvido, o que persiste e o que é novo, e depois de três rodadas seguidas com 🔴 manda parar e levar ao advogado; guarda só número da rodada, contagem de rodadas seguidas com 🔴, data e hash dos achados (nunca trecho da peça nem o título) num arquivo local. Não julga se o documento prova o fato nem se o precedente sustenta a tese. Roda no computador, sem Python.',
+    description: 'Cruza a minuta com o grafo do caso por regra fixa e devolve um veredito calculado pelo código: "NÃO LIBERADA: N 🔴" ou "SEM BLOQUEIO MECÂNICO (não é aprovação)". Recebe a minuta inteira, os nós e arestas do grafo (os mesmos de montar_grafo), a amarração (lista de {trecho, nos}: cada trecho é cópia literal de passagem da minuta com ao menos 4 palavras, e nos são os nós que ela usa; seja honesto, não amarre para fechar cobertura) e, opcionalmente, as fontes (documentos, fichas, mapa) contra as quais conferir dados e aspas. 🔴: pedido em lacuna usado, pedido sem amarração, assunção ou fato sem prova afirmado como fato, número de processo com dígito verificador errado, marcador de pendência no texto. 🟡: proposta usada, precedente que distingue ou sem cruzamento, nó sem amarração, parágrafo sem amarração, dado só na peça, aspas que não estão nas fontes, certeza de jurisprudência sem precedente vinculante citado, o mesmo dado escrito de dois jeitos (número quase igual, valor da causa, data de admissão ou dispensa, nome) e pedido repetido. Com `titulo`, mostra a rodada, o que foi resolvido, o que persiste e o que é novo, e depois de três rodadas seguidas com 🔴 manda parar e levar ao advogado; guarda só número da rodada, contagem de rodadas seguidas com 🔴, data e hash dos achados (nunca trecho da peça nem o título) num arquivo local. Não julga se o documento prova o fato nem se o precedente sustenta a tese. Roda no computador, sem Python.',
     inputSchema: {
       type: 'object',
       properties: {

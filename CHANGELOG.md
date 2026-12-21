@@ -1,5 +1,9 @@
 # Versões
 
+## 1.4.0 (21/12/2026)
+
+- `conferir_minuta` ganha dois avisos (🟡, não bloqueiam): afirmação de jurisprudência "pacífica" ou "consolidada" sem súmula, tema ou IRDR no parágrafo; e o mesmo dado escrito de dois jeitos na peça (número de processo, CPF ou CNPJ quase igual, valor da causa, data de admissão ou dispensa, nome) ou pedido repetido.
+
 ## 1.3.0 (21/12/2026)
 
 - Novo: `conferir_minuta` cruza a minuta com o grafo do caso por regra fixa e dá o veredito pelo código ("NÃO LIBERADA: N 🔴" ou "SEM BLOQUEIO MECÂNICO"). Acha pedido em lacuna, pedido sem amarração, assunção ou fato sem prova afirmado como fato, número de processo com dígito verificador errado e marcador de pendência (🔴), e ainda proposta usada, precedente que distingue, nó e parágrafo sem amarração, dado só na peça e aspas fora das fontes (🟡). Com `titulo`, compara as rodadas (resolvidos, persistentes, novos) e depois de três rodadas seguidas com 🔴 manda parar e levar ao advogado. Guarda só número da rodada, contagem de rodadas seguidas com 🔴, data e hash dos achados em `conferencias.json`, nunca trecho da peça nem o título. Não exige Python.

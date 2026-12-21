@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "metodo-juridico",
   "display_name": "Método Jurídico",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "icon": "icon.png",
   "description": "Criado pelo advogado @robertogrecia. Mapa do caso antes de escrever, redação persuasiva da fundamentação e acervo das suas teses.",
   "long_description": "Três métodos de trabalho para o advogado, numa extensão só. **Mapa do Caso**: antes de redigir, o Claude liga cada pedido a tese, fato e prova, aponta as lacunas (alegação sem prova, pedido descoberto, contra-tese sem resposta, preclusão) e desenha o grafo do caso em verde, amarelo e vermelho. **Conferência da minuta**: depois de redigida, o código cruza a peça com o grafo e dá o veredito (pedido em lacuna, fato sem prova afirmado, número de processo com dígito errado, marcador de pendência, dado só na peça), rodada a rodada, e manda parar depois de três rodadas seguidas com 🔴; a leitura adversarial segue em conversa nova. **Retórica Jurídica**: com a tese decidida, estrutura e redige a fundamentação para ser lida (ordem dos argumentos, narrativa, refutação de falácias, formato, clareza) e confere a minuta por regra fixa. **Print de documento** (opcional): recorta o trecho decisivo de um PDF, confere se fica legível e entrega a transcrição junto, para o juiz e a IA do tribunal lerem. **Segundo Cérebro** (opcional): guarda numa pasta sua as teses, os precedentes verificados e o resultado de cada caso. Não cita jurisprudência de memória: usa as ferramentas de pesquisa que você tiver conectadas e marca como pendente o que não pôde pesquisar. Toda saída é rascunho para revisão do advogado. Peça \"verifique a atualização do Método Jurídico\" para saber de versão nova e \"quero mandar um feedback\" para falar com o autor.",
@@ -37,7 +37,7 @@
     },
     {
       "name": "conferir_minuta",
-      "description": "Cruza a minuta com o grafo do caso e dá o veredito pelo código: pedido em lacuna, fato sem prova afirmado, número de processo com dígito errado, marcador de pendência, dado só na peça, aspas fora das fontes; compara as rodadas e manda parar depois de três seguidas com 🔴."
+      "description": "Cruza a minuta com o grafo do caso e dá o veredito pelo código: pedido em lacuna, fato sem prova afirmado, número de processo com dígito errado, marcador de pendência, dado só na peça, aspas fora das fontes, certeza sem precedente vinculante e dado escrito de dois jeitos; compara as rodadas e manda parar depois de três seguidas com 🔴."
     },
     {
       "name": "ler_metodo_retorica",
