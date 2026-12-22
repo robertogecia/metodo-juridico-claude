@@ -7,6 +7,7 @@ node test/teste-grafo.js
 node test/teste-conferencia.js
 node test/teste-coerencia.js
 node test/teste-python.js
+node test/teste-datajud.js
 "$PY" test/acervo-lint/rodar.py
 "$PY" -B skill/retorica-juridica/scripts/lint_peca.py --selftest
 "$PY" test/teste-print.py

@@ -1,5 +1,9 @@
 # Versões
 
+## 1.5.0 (22/12/2026)
+
+- Novo: consulta de andamento no Datajud (API Pública do CNJ): `consultar_processo_datajud`, `novidades_processos_datajud` (até 25 processos), `buscar_processos_datajud` e `diagnostico_datajud`. Sem login. O número do processo consultado é enviado ao CNJ. Metadado com dias ou semanas de atraso: nunca fonte de prazo.
+
 ## 1.4.0 (21/12/2026)
 
 - `conferir_minuta` ganha dois avisos (🟡, não bloqueiam): afirmação de jurisprudência "pacífica" ou "consolidada" sem súmula, tema ou IRDR no parágrafo; e o mesmo dado escrito de dois jeitos na peça (número de processo, CPF ou CNPJ quase igual, valor da causa, data de admissão ou dispensa, nome) ou pedido repetido.

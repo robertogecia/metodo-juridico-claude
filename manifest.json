@@ -2,10 +2,10 @@
   "manifest_version": "0.2",
   "name": "metodo-juridico",
   "display_name": "Método Jurídico",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "icon": "icon.png",
   "description": "Criado pelo advogado @robertogrecia. Mapa do caso antes de escrever, redação persuasiva da fundamentação e acervo das suas teses.",
-  "long_description": "Três métodos de trabalho para o advogado, numa extensão só. **Mapa do Caso**: antes de redigir, o Claude liga cada pedido a tese, fato e prova, aponta as lacunas (alegação sem prova, pedido descoberto, contra-tese sem resposta, preclusão) e desenha o grafo do caso em verde, amarelo e vermelho. **Conferência da minuta**: depois de redigida, o código cruza a peça com o grafo e dá o veredito (pedido em lacuna, fato sem prova afirmado, número de processo com dígito errado, marcador de pendência, dado só na peça), rodada a rodada, e manda parar depois de três rodadas seguidas com 🔴; a leitura adversarial segue em conversa nova. **Retórica Jurídica**: com a tese decidida, estrutura e redige a fundamentação para ser lida (ordem dos argumentos, narrativa, refutação de falácias, formato, clareza) e confere a minuta por regra fixa. **Print de documento** (opcional): recorta o trecho decisivo de um PDF, confere se fica legível e entrega a transcrição junto, para o juiz e a IA do tribunal lerem. **Segundo Cérebro** (opcional): guarda numa pasta sua as teses, os precedentes verificados e o resultado de cada caso. Não cita jurisprudência de memória: usa as ferramentas de pesquisa que você tiver conectadas e marca como pendente o que não pôde pesquisar. Toda saída é rascunho para revisão do advogado. Peça \"verifique a atualização do Método Jurídico\" para saber de versão nova e \"quero mandar um feedback\" para falar com o autor.",
+  "long_description": "Três métodos de trabalho para o advogado, numa extensão só. **Mapa do Caso**: antes de redigir, o Claude liga cada pedido a tese, fato e prova, aponta as lacunas (alegação sem prova, pedido descoberto, contra-tese sem resposta, preclusão) e desenha o grafo do caso em verde, amarelo e vermelho. **Conferência da minuta**: depois de redigida, o código cruza a peça com o grafo e dá o veredito (pedido em lacuna, fato sem prova afirmado, número de processo com dígito errado, marcador de pendência, dado só na peça), rodada a rodada, e manda parar depois de três rodadas seguidas com 🔴; a leitura adversarial segue em conversa nova. **Retórica Jurídica**: com a tese decidida, estrutura e redige a fundamentação para ser lida (ordem dos argumentos, narrativa, refutação de falácias, formato, clareza) e confere a minuta por regra fixa. **Print de documento** (opcional): recorta o trecho decisivo de um PDF, confere se fica legível e entrega a transcrição junto, para o juiz e a IA do tribunal lerem. **Segundo Cérebro** (opcional): guarda numa pasta sua as teses, os precedentes verificados e o resultado de cada caso. **Andamento (Datajud/CNJ)**: capa e movimentos de processo pelo número CNJ, sem login, com o aviso de atraso da base. Não cita jurisprudência de memória: usa as ferramentas de pesquisa que você tiver conectadas e marca como pendente o que não pôde pesquisar. Toda saída é rascunho para revisão do advogado. Peça \"verifique a atualização do Método Jurídico\" para saber de versão nova e \"quero mandar um feedback\" para falar com o autor.",
   "author": {
     "name": "Roberto Grécia Bessa (@robertogrecia)",
     "url": "https://github.com/robertogecia"
@@ -78,6 +78,22 @@
     {
       "name": "conferir_acervo",
       "description": "Aponta verificações vencidas, referências quebradas e notas fora do índice (exige Python 3)."
+    },
+    {
+      "name": "consultar_processo_datajud",
+      "description": "Capa e movimentos de um processo pelo número CNJ (Datajud/CNJ; metadado com atraso, nunca fonte de prazo)."
+    },
+    {
+      "name": "novidades_processos_datajud",
+      "description": "O que andou desde uma data numa lista de até 25 processos."
+    },
+    {
+      "name": "buscar_processos_datajud",
+      "description": "Lista processos de um tribunal por código de classe, assunto, órgão ou grau."
+    },
+    {
+      "name": "diagnostico_datajud",
+      "description": "Situação da chave pública e do limite de consultas, sem rede."
     },
     {
       "name": "verificar_atualizacao",
